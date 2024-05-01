@@ -831,14 +831,6 @@ MonoBehaviour:
     m_ActionId: e141ed8d-f4bb-45d3-97c0-bc18d676a85d
     m_ActionName: Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
   - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 2bf5f101-b6a7-4cda-afc8-044a0b6d4f15
-    m_ActionName: Player/Look[/Mouse/delta]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: cb030f83-44f4-4d6e-8ba8-b24a395e725d
-    m_ActionName: Player/Fire[/Mouse/leftButton]
-  - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1441367973}
         m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
@@ -894,6 +886,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 00fa2305-13a7-44d1-abe4-7d9955e2bd6a
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a2a89d8c-b70b-4514-8db4-695928f37e16
+    m_ActionName: Player/Dash[/XInputControllerWindows/buttonWest]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -1103,6 +1099,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 00fa2305-13a7-44d1-abe4-7d9955e2bd6a
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a2a89d8c-b70b-4514-8db4-695928f37e16
+    m_ActionName: Player/Dash[/XInputControllerWindows/buttonWest]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
