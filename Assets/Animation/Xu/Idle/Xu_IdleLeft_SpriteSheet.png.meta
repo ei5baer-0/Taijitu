@@ -1,0 +1,686 @@
+fileFormatVersion: 2
+guid: 097dbeab06ac0f44d9d42c2ec962022b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1214ee70d4192e42851ef4957d11509
+      internalID: 28670776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63510c662d2aac243966efc389053ee8
+      internalID: 1264351547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fcfdb74b815f1e4894864a20e7a3517
+      internalID: -1182242026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0b1c38b99ca0fa4eb6e9e4a1884f835
+      internalID: -1122538435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e266bfd29b6faa149b35747b435cd611
+      internalID: 2019864422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b218524a80426274ab6689c705cbf27a
+      internalID: 117978013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90a0a4cbdb0e9434d95430d161e54f44
+      internalID: -1644371161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 900
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eadbe26e0013ac4c9254a39224167d3
+      internalID: 1800082350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3579d4ff3cf4ee489a479cf2ae53ed8
+      internalID: 1999293786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c79eca9d6357cf458e822a9ec87c171
+      internalID: 162044267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a9716514fd8fbc43a3a5b6bbcc76b4b
+      internalID: -258922260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faec3804e40d5dc4a8d9d2cccd6c0501
+      internalID: -1513213893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0990c2c96bbdf419e18eddb2ceb10f
+      internalID: -183833725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ecda09e0801344499bdc512bfd464ba
+      internalID: -1053558522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 957cd49da088afd48955cf95c52d8a4a
+      internalID: 47666883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 600
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7acbe0403a138db4b8df4baa452c3ae4
+      internalID: -1303395197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12a10b0135d9fcc429bdb90907e638fd
+      internalID: -2134805484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6becfdf0ba4d7244a5317137d2b22cc
+      internalID: -1788705952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6d5ca6226ad5a046b2ad6c59255462b
+      internalID: -1513639591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e21da98bc95868547a1a9a9ee3e87bb0
+      internalID: 1612328991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4703df5d5b7a94d4fa408b336990c8be
+      internalID: -404457700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c91085149120af41af1989d743b716d
+      internalID: -1517978313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_22
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 218ffef7abcd4f54095745ded46132e1
+      internalID: -1804484915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 300
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a90be7f5c160f4b932b70b1d8213fc
+      internalID: 641527901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 649f13bc222f181408def68652eaa783
+      internalID: -1709635799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Xu_IdleLeft_SpriteSheet_25
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 0
+        width: 127
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd44c6398e0ef0a45a30298351234b4c
+      internalID: 1553101005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Xu_IdleLeft_SpriteSheet_0: 28670776
+      Xu_IdleLeft_SpriteSheet_1: 1264351547
+      Xu_IdleLeft_SpriteSheet_10: -258922260
+      Xu_IdleLeft_SpriteSheet_11: -1513213893
+      Xu_IdleLeft_SpriteSheet_12: -183833725
+      Xu_IdleLeft_SpriteSheet_13: -1053558522
+      Xu_IdleLeft_SpriteSheet_14: 47666883
+      Xu_IdleLeft_SpriteSheet_15: -1303395197
+      Xu_IdleLeft_SpriteSheet_16: -2134805484
+      Xu_IdleLeft_SpriteSheet_17: -1788705952
+      Xu_IdleLeft_SpriteSheet_18: -1513639591
+      Xu_IdleLeft_SpriteSheet_19: 1612328991
+      Xu_IdleLeft_SpriteSheet_2: -1182242026
+      Xu_IdleLeft_SpriteSheet_20: -404457700
+      Xu_IdleLeft_SpriteSheet_21: -1517978313
+      Xu_IdleLeft_SpriteSheet_22: -1804484915
+      Xu_IdleLeft_SpriteSheet_23: 641527901
+      Xu_IdleLeft_SpriteSheet_24: -1709635799
+      Xu_IdleLeft_SpriteSheet_25: 1553101005
+      Xu_IdleLeft_SpriteSheet_3: -1122538435
+      Xu_IdleLeft_SpriteSheet_4: 2019864422
+      Xu_IdleLeft_SpriteSheet_5: 117978013
+      Xu_IdleLeft_SpriteSheet_6: -1644371161
+      Xu_IdleLeft_SpriteSheet_7: 1800082350
+      Xu_IdleLeft_SpriteSheet_8: 1999293786
+      Xu_IdleLeft_SpriteSheet_9: 162044267
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
