@@ -1,0 +1,642 @@
+fileFormatVersion: 2
+guid: 06da7373c68693c4f9812d8400d421f5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 360
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab0c4c41e64b8948a102f011662c571
+      internalID: -1555453401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_1
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 360
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3babbae53c23cbc49acc507cbc0f4130
+      internalID: 88609346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_2
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 360
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcde4093b58297146b530b09e9d7a498
+      internalID: 143980520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_3
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 360
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4fdeae7ebb72fe4fac7b7ab322ab431
+      internalID: -1102360617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_4
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 360
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68c6d88de3923c14b9316f53096dfef9
+      internalID: 190592191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_5
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 360
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a8dae8b9f5638f49ba574854c28f446
+      internalID: 859993218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41062521361ee374c8dd11534e76d3f1
+      internalID: -1575253329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_7
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 240
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 262029ed7fc89b744b5569f7202c0017
+      internalID: -22722181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 240
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91b8e50229cff5745a3c023f48347cec
+      internalID: 1634653042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 240
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6031b01a241e6e4f91775d9d730df92
+      internalID: -781264842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_10
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 240
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 388a11df91d863344ad0402eca35110a
+      internalID: -1999590602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_11
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 240
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68a207b89611ac544b2169a0feede93d
+      internalID: 1418327148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 120
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6f355c7af1caf54c958e3e7dd81ff16
+      internalID: 1503093181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 120
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1575fd390650774187a4bb3cd56ada4
+      internalID: -1822903428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 120
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23a9c2ca37b92d64cb3649d732d712e4
+      internalID: 1310638950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 120
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c7ca625cb6c2245aabd68524d57d27
+      internalID: 1075553962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_16
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 120
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0fc1072405fd8146b5630fb6aae766e
+      internalID: 1550989246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_17
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 120
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a5bc8525662ad64fb3987ae43166c09
+      internalID: -11412792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb93e3e11a5316c4f858e4fe34fdb88c
+      internalID: 1518356834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_19
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf18984f977ef84682b53768635fab2
+      internalID: -1454494812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_20
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 0
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8c062852b1b5fc4e9c06c7b0320e8b9
+      internalID: 507878040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_21
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 0
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6045054dcd95ff640961eac5aad5c9d1
+      internalID: 501214744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_22
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 0
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b162fdaea13f5c4ca1ac270a0761978
+      internalID: 1609144736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Enemy_Light_Slime_IdleRight_SpriteSheet_23
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 0
+        width: 132
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78c97ae7dd0519f4a9eb1af9535dfdfb
+      internalID: 562161009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Enemy_Light_Slime_IdleRight_SpriteSheet_0: -1555453401
+      Enemy_Light_Slime_IdleRight_SpriteSheet_1: 88609346
+      Enemy_Light_Slime_IdleRight_SpriteSheet_10: -1999590602
+      Enemy_Light_Slime_IdleRight_SpriteSheet_11: 1418327148
+      Enemy_Light_Slime_IdleRight_SpriteSheet_12: 1503093181
+      Enemy_Light_Slime_IdleRight_SpriteSheet_13: -1822903428
+      Enemy_Light_Slime_IdleRight_SpriteSheet_14: 1310638950
+      Enemy_Light_Slime_IdleRight_SpriteSheet_15: 1075553962
+      Enemy_Light_Slime_IdleRight_SpriteSheet_16: 1550989246
+      Enemy_Light_Slime_IdleRight_SpriteSheet_17: -11412792
+      Enemy_Light_Slime_IdleRight_SpriteSheet_18: 1518356834
+      Enemy_Light_Slime_IdleRight_SpriteSheet_19: -1454494812
+      Enemy_Light_Slime_IdleRight_SpriteSheet_2: 143980520
+      Enemy_Light_Slime_IdleRight_SpriteSheet_20: 507878040
+      Enemy_Light_Slime_IdleRight_SpriteSheet_21: 501214744
+      Enemy_Light_Slime_IdleRight_SpriteSheet_22: 1609144736
+      Enemy_Light_Slime_IdleRight_SpriteSheet_23: 562161009
+      Enemy_Light_Slime_IdleRight_SpriteSheet_3: -1102360617
+      Enemy_Light_Slime_IdleRight_SpriteSheet_4: 190592191
+      Enemy_Light_Slime_IdleRight_SpriteSheet_5: 859993218
+      Enemy_Light_Slime_IdleRight_SpriteSheet_6: -1575253329
+      Enemy_Light_Slime_IdleRight_SpriteSheet_7: -22722181
+      Enemy_Light_Slime_IdleRight_SpriteSheet_8: 1634653042
+      Enemy_Light_Slime_IdleRight_SpriteSheet_9: -781264842
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
