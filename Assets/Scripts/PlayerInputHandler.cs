@@ -36,30 +36,57 @@ public class PlayerMovement : MonoBehaviour
             trailRenderer.enabled = false;
         }
 
-        if (isFacingRight)
+        if (horizontal != 0)
         {
-            if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Right")))
+            if (isFacingRight)
             {
-                animator.Play("Hang_Idle_Right", 0);
+                if (animator.HasState(0, Animator.StringToHash("Hang_Run_Right")))
+                {
+                    animator.Play("Hang_Run_Right", 0);
+                }
+                if (animator.HasState(0, Animator.StringToHash("Xu_Run_Right")))
+                {
+                    animator.Play("Xu_Run_Right", 0);
+                }
             }
-            if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Right")))
+            else
             {
-                animator.Play("Xu_Idle_Right", 0);
+                if (animator.HasState(0, Animator.StringToHash("Hang_Run_Left")))
+                {
+                    animator.Play("Hang_Run_Left", 0);
+                }
+                if (animator.HasState(0, Animator.StringToHash("Xu_Run_Left")))
+                {
+                    animator.Play("Xu_Run_Left", 0);
+                }
             }
         }
         else
         {
-            if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Left")))
+            if (isFacingRight)
             {
-                animator.Play("Hang_Idle_Left", 0);
+                if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Right")))
+                {
+                    animator.Play("Hang_Idle_Right", 0);
+                }
+                if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Right")))
+                {
+                    animator.Play("Xu_Idle_Right", 0);
+                }
             }
-            if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Left")))
+            else
             {
-                animator.Play("Xu_Idle_Left", 0);
+                if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Left")))
+                {
+                    animator.Play("Hang_Idle_Left", 0);
+                }
+                if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Left")))
+                {
+                    animator.Play("Xu_Idle_Left", 0);
+                }
             }
         }
     }
-
 
     private void FixedUpdate()
     {
@@ -82,7 +109,6 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-
     IEnumerator DoDash()
     {
         isDashing = true;
@@ -101,7 +127,6 @@ public class PlayerMovement : MonoBehaviour
         isDashing = false;
 
         dashCooldownTimer = dashCooldown;
-
         trailRenderer.enabled = false;
     }
 
