@@ -11,6 +11,7 @@ public class EnemySpawner : MonoBehaviour
     public float maxSpawnDistance = 10.0f; // Maximale Entfernung von den Spielern
     public float maxEnemy = 6.0f; //Maximale Gegner auf dem Spielfeld
     private float currentEnemy; //Wie viele Gegner gerade auf dem Feld sind
+    public float verticalOffset = 0.0f; // Höhe, auf der die Gegner spawnen sollen
     private float timer;
 
     void Start()
@@ -40,6 +41,7 @@ public class EnemySpawner : MonoBehaviour
         Vector3 spawnOffset = new Vector3(Random.Range(-1f, 1f), 0, 0).normalized * Random.Range(minSpawnDistance, maxSpawnDistance);
 
         Vector3 spawnPosition = playerPosition + spawnOffset;
+        spawnPosition.y = playerPosition.y + verticalOffset; // Setze die Höhe der Spawn-Position mit Offset
         GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         enemy.GetComponent<Enemy>().targetPlayer = targetPlayer;
     }

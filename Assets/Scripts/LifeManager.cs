@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class LifeManager : MonoBehaviour
 {
@@ -27,6 +26,17 @@ public class LifeManager : MonoBehaviour
             Debug.Log("Game Over for " + gameObject.name);
         }
     }
+
+    /*
+    public void Heal()
+    {
+        if (currentLifeIndex == 3)
+        {
+            currentLifeIndex++;
+            UpdateLifeImage();
+        }
+    }
+    */
 
     private void UpdateLifeImage()
     {
