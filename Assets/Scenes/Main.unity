@@ -4097,7 +4097,7 @@ MonoBehaviour:
   enemyPrefab2: {fileID: 476802227}
   player1: {fileID: 267647776}
   player2: {fileID: 920654497}
-  spawnInterval: 1
+  spawnInterval: 2
   minSpawnDistance: 6
   maxSpawnDistance: 6
   maxEnemy: 2

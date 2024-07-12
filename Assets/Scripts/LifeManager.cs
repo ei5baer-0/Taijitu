@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class LifeManager : MonoBehaviour
 {
     public Image lifeImage;
-    public Sprite[] lifeSprites; // Ein Array, das deine Lebens-Sprites enthält
+    public Sprite[] lifeSprites;
     private int currentLifeIndex;
 
     void Start()
@@ -15,14 +15,14 @@ public class LifeManager : MonoBehaviour
 
     public void TakeDamage()
     {
-        if (currentLifeIndex > 0)
+        if (currentLifeIndex >= 1)
         {
             currentLifeIndex--;
             UpdateLifeImage();
         }
-        else
+
+        if (currentLifeIndex < 1)
         {
-            // Handle game over logic here
             Debug.Log("Game Over for " + gameObject.name);
         }
     }
@@ -40,6 +40,6 @@ public class LifeManager : MonoBehaviour
 
     private void UpdateLifeImage()
     {
-        lifeImage.sprite = lifeSprites[currentLifeIndex];
+    lifeImage.sprite = lifeSprites[currentLifeIndex];
     }
 }
