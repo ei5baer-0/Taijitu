@@ -12,8 +12,8 @@ public class PlayerMovement : MonoBehaviour
 
     private float horizontal;
     private float speed = 8f;
-    private bool isFacingRight = true;
-    private bool isDashing = false;
+    public bool isFacingRight = true;
+    public bool isDashing = false;
     private float dashTimer = 0f;
     private float dashCooldownTimer = 0f;
 
