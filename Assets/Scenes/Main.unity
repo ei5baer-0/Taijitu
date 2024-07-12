@@ -1782,6 +1782,7 @@ GameObject:
   - component: {fileID: 308578305}
   - component: {fileID: 308578304}
   - component: {fileID: 308578306}
+  - component: {fileID: 308578307}
   m_Layer: 0
   m_Name: EnemyLight
   m_TagString: Enemy
@@ -1873,6 +1874,27 @@ MonoBehaviour:
   stopDistance: 1.5
   attackDistance: 1.8
   attackInterval: 2
+--- !u!95 &308578307
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 308578303}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 01467353c8e7be74ebfecffdb1d081b2, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &346686209
 GameObject:
   m_ObjectHideFlags: 0
@@ -3420,6 +3442,7 @@ GameObject:
   - component: {fileID: 476802228}
   - component: {fileID: 476802229}
   - component: {fileID: 476802230}
+  - component: {fileID: 476802231}
   m_Layer: 0
   m_Name: EnemyDark
   m_TagString: Enemy
@@ -3511,6 +3534,27 @@ MonoBehaviour:
   stopDistance: 1.5
   attackDistance: 1.8
   attackInterval: 2
+--- !u!95 &476802231
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 476802227}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1d1348898595e1b4d8f2bd2f80cd1742, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &481059728
 GameObject:
   m_ObjectHideFlags: 0

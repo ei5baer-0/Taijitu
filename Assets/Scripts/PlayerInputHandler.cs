@@ -108,7 +108,7 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(DoDash());
         }
     }
-
+    
     IEnumerator DoDash()
     {
         isDashing = true;
@@ -129,7 +129,7 @@ public class PlayerMovement : MonoBehaviour
         dashCooldownTimer = dashCooldown;
         trailRenderer.enabled = false;
     }
-
+    
     public void Move(InputAction.CallbackContext context)
     {
         horizontal = context.ReadValue<Vector2>().x;
