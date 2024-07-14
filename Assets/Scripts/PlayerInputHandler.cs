@@ -17,7 +17,6 @@ public class PlayerMovement : MonoBehaviour
     private float dashTimer = 0f;
     private float dashCooldownTimer = 0f;
 
-    public TrailRenderer trailRenderer;
     public Animator animator;
 
     void Update()
@@ -27,62 +26,56 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer -= Time.deltaTime;
         }
 
-        if (isDashing)
+        if (!isDashing)
         {
-            trailRenderer.enabled = true;
-        }
-        else
-        {
-            trailRenderer.enabled = false;
-        }
-
-        if (horizontal != 0)
-        {
-            if (isFacingRight)
+            if (horizontal != 0)
             {
-                if (animator.HasState(0, Animator.StringToHash("Hang_Run_Right")))
+                if (isFacingRight)
                 {
-                    animator.Play("Hang_Run_Right", 0);
+                    if (animator.HasState(0, Animator.StringToHash("Hang_Run_Right")))
+                    {
+                        animator.Play("Hang_Run_Right", 0);
+                    }
+                    if (animator.HasState(0, Animator.StringToHash("Xu_Run_Right")))
+                    {
+                        animator.Play("Xu_Run_Right", 0);
+                    }
                 }
-                if (animator.HasState(0, Animator.StringToHash("Xu_Run_Right")))
+                else
                 {
-                    animator.Play("Xu_Run_Right", 0);
+                    if (animator.HasState(0, Animator.StringToHash("Hang_Run_Left")))
+                    {
+                        animator.Play("Hang_Run_Left", 0);
+                    }
+                    if (animator.HasState(0, Animator.StringToHash("Xu_Run_Left")))
+                    {
+                        animator.Play("Xu_Run_Left", 0);
+                    }
                 }
             }
             else
             {
-                if (animator.HasState(0, Animator.StringToHash("Hang_Run_Left")))
+                if (isFacingRight)
                 {
-                    animator.Play("Hang_Run_Left", 0);
+                    if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Right")))
+                    {
+                        animator.Play("Hang_Idle_Right", 0);
+                    }
+                    if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Right")))
+                    {
+                        animator.Play("Xu_Idle_Right", 0);
+                    }
                 }
-                if (animator.HasState(0, Animator.StringToHash("Xu_Run_Left")))
+                else
                 {
-                    animator.Play("Xu_Run_Left", 0);
-                }
-            }
-        }
-        else
-        {
-            if (isFacingRight)
-            {
-                if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Right")))
-                {
-                    animator.Play("Hang_Idle_Right", 0);
-                }
-                if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Right")))
-                {
-                    animator.Play("Xu_Idle_Right", 0);
-                }
-            }
-            else
-            {
-                if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Left")))
-                {
-                    animator.Play("Hang_Idle_Left", 0);
-                }
-                if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Left")))
-                {
-                    animator.Play("Xu_Idle_Left", 0);
+                    if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Left")))
+                    {
+                        animator.Play("Hang_Idle_Left", 0);
+                    }
+                    if (animator.HasState(0, Animator.StringToHash("Xu_Idle_Left")))
+                    {
+                        animator.Play("Xu_Idle_Left", 0);
+                    }
                 }
             }
         }
@@ -115,7 +108,29 @@ public class PlayerMovement : MonoBehaviour
         dashTimer = dashDuration;
 
         rb.velocity = new Vector2((isFacingRight ? 1 : -1) * dashSpeed, rb.velocity.y);
-        trailRenderer.enabled = true;
+
+        if (isFacingRight)
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Dash_Right")))
+            {
+                animator.Play("Hang_Dash_Right", 0);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Dash_Right")))
+            {
+                animator.Play("Xu_Dash_Right", 0);
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Dash_Left")))
+            {
+                animator.Play("Hang_Dash_Left", 0);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Dash_Left")))
+            {
+                animator.Play("Xu_Dash_Left", 0);
+            }
+        }
 
         while (dashTimer > 0f)
         {
@@ -127,7 +142,6 @@ public class PlayerMovement : MonoBehaviour
         isDashing = false;
 
         dashCooldownTimer = dashCooldown;
-        trailRenderer.enabled = false;
     }
     
     public void Move(InputAction.CallbackContext context)
