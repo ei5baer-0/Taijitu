@@ -17,6 +17,9 @@ public class PlayerMovement : MonoBehaviour
     private float dashTimer = 0f;
     private float dashCooldownTimer = 0f;
 
+    public LifeManager lifeManager;
+    private bool isHurt = false;
+
     public Animator animator;
 
     void Update()
@@ -26,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer -= Time.deltaTime;
         }
 
-        if (!isDashing)
+        if (!isDashing && !isHurt)
         {
             if (horizontal != 0)
             {
@@ -143,7 +146,7 @@ public class PlayerMovement : MonoBehaviour
 
         dashCooldownTimer = dashCooldown;
     }
-    
+
     public void Move(InputAction.CallbackContext context)
     {
         horizontal = context.ReadValue<Vector2>().x;
@@ -152,5 +155,44 @@ public class PlayerMovement : MonoBehaviour
     private void Flip()
     {
         isFacingRight = !isFacingRight;
+    }
+
+    public void PlayHurtAnimation()
+    {
+        if (!isHurt && isFacingRight)
+        {
+            isHurt = true;
+            string animationName = isFacingRight ?
+                (gameObject.name.Contains("Hang") ? "Hang_Hurt_Right" : "Xu_Hurt_Right") :
+                (gameObject.name.Contains("Xu") ? "Hang_Hurt_Right" : "Xu_Hurt_Right");
+
+            if (animator.HasState(0, Animator.StringToHash(animationName)))
+            {
+                animator.Play(animationName, 0);
+            }
+
+            StartCoroutine(ResetHurtState());
+        }
+
+        else if (!isHurt && !isFacingRight)
+        {
+            isHurt = true;
+            string animationName = !isFacingRight ?
+                (gameObject.name.Contains("Hang") ? "Hang_Hurt_Left" : "Xu_Hurt_Left") :
+                (gameObject.name.Contains("Xu") ? "Hang_Hurt_Left" : "Xu_Hurt_Left");
+
+            if (animator.HasState(0, Animator.StringToHash(animationName)))
+            {
+                animator.Play(animationName, 0);
+            }
+
+            StartCoroutine(ResetHurtState());
+        }
+    }
+
+    private IEnumerator ResetHurtState()
+    {
+        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
+        isHurt = false;
     }
 }
