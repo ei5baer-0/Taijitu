@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     public float stopDistance = 0.5f; // Abstand, den der Gegner zum Spieler halten soll
     public float attackDistance = 0.5f; // Abstand, bei dem der Gegner angreift
     public float attackInterval = 2.0f; // Angriffsintervall in Sekunden
+    public Animator animator;
 
     private float attackTimer;
 
@@ -29,15 +30,77 @@ public class Enemy : MonoBehaviour
             {
                 Vector3 direction = (targetPlayer.transform.position - transform.position).normalized;
                 transform.position += new Vector3(direction.x, 0, 0) * speed * Time.deltaTime;
+
+                PlayWalkAnimation(direction);
             }
             else if (distance <= attackDistance)
             {
+                PlayIdleAnimation();
+
                 attackTimer -= Time.deltaTime;
                 if (attackTimer <= 0)
                 {
                     Attack();
                     attackTimer = attackInterval; // Resettet den Timer nach dem Angriff
                 }
+            }
+        }
+    }
+
+    void PlayWalkAnimation(Vector3 direction)
+    {
+        if (direction.x > 0)
+        {
+            if (animator.HasState(0, Animator.StringToHash("DSlime_Walk_Right")))
+            {
+                animator.Play("DSlime_Walk_Right");
+            }
+
+            if (animator.HasState(0, Animator.StringToHash("LSlime_Walk_Right")))
+            {
+                animator.Play("LSlime_Walk_Right");
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash("DSlime_Walk_Left")))
+            {
+                animator.Play("DSlime_Walk_Left");
+            }
+
+            if (animator.HasState(0, Animator.StringToHash("LSlime_Walk_Left")))
+            {
+                animator.Play("LSlime_Walk_Left");
+            }
+        }
+    }
+
+    void PlayIdleAnimation()
+    {
+        Vector3 direction = (targetPlayer.transform.position - transform.position).normalized;
+
+        if (direction.x > 0)
+        {
+            if (animator.HasState(0, Animator.StringToHash("DSlime_Idle_Right")))
+            {
+                animator.Play("DSlime_Idle_Right");
+            }
+
+            if (animator.HasState(0, Animator.StringToHash("LSlime_Idle_Right")))
+            {
+                animator.Play("LSlime_Idle_Right");
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash("DSlime_Idle_Left")))
+            {
+                animator.Play("DSlime_Idle_Left");
+            }
+
+            if (animator.HasState(0, Animator.StringToHash("LSlime_Idle_Left")))
+            {
+                animator.Play("LSlime_Idle_Left");
             }
         }
     }

@@ -1759,6 +1759,7 @@ MonoBehaviour:
   stopDistance: 1.5
   attackDistance: 1.8
   attackInterval: 2
+  animator: {fileID: 308578307}
 --- !u!95 &308578307
 Animator:
   serializedVersion: 5
@@ -3419,6 +3420,7 @@ MonoBehaviour:
   stopDistance: 1.5
   attackDistance: 1.8
   attackInterval: 2
+  animator: {fileID: 476802231}
 --- !u!95 &476802231
 Animator:
   serializedVersion: 5
