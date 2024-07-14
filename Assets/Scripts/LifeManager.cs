@@ -27,17 +27,6 @@ public class LifeManager : MonoBehaviour
         }
     }
 
-    /*
-    public void Heal()
-    {
-        if (currentLifeIndex == 3)
-        {
-            currentLifeIndex++;
-            UpdateLifeImage();
-        }
-    }
-    */
-
     private void UpdateLifeImage()
     {
     lifeImage.sprite = lifeSprites[currentLifeIndex];
