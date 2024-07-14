@@ -22,11 +22,6 @@ public class PlayerMovement : MonoBehaviour
 
     public Animator animator;
 
-    void Start()
-    {
-
-    }
-
     void Update()
     {
         if (dashCooldownTimer > 0f)

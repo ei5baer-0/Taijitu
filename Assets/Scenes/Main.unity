@@ -1163,6 +1163,7 @@ MonoBehaviour:
   dashCooldown: 1
   isFacingRight: 1
   isDashing: 0
+  lifeManager: {fileID: 0}
   animator: {fileID: 267647784}
 --- !u!114 &267647781
 MonoBehaviour:
@@ -1779,11 +1780,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 2
-  targetPlayer: {fileID: 267647776}
   stopDistance: 1.5
   attackDistance: 1.8
   attackInterval: 2
   animator: {fileID: 308578307}
+  targetPlayer: {fileID: 267647776}
 --- !u!95 &308578307
 Animator:
   serializedVersion: 5
@@ -3440,11 +3441,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 2
-  targetPlayer: {fileID: 920654497}
   stopDistance: 1.5
   attackDistance: 1.8
   attackInterval: 2
   animator: {fileID: 476802231}
+  targetPlayer: {fileID: 920654497}
 --- !u!95 &476802231
 Animator:
   serializedVersion: 5
@@ -4066,8 +4067,8 @@ Transform:
   m_GameObject: {fileID: 564956409}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.37, y: -17.55, z: 0}
-  m_LocalScale: {x: 0.307685, y: 0.307685, z: 0.307685}
+  m_LocalPosition: {x: 0, y: -17.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1773312457}
@@ -5567,7 +5568,7 @@ Transform:
   m_GameObject: {fileID: 694970675}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 519.7575, y: 296.7349, z: 1.7509649}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6529,6 +6530,7 @@ MonoBehaviour:
   dashCooldown: 1
   isFacingRight: 1
   isDashing: 0
+  lifeManager: {fileID: 0}
   animator: {fileID: 920654505}
 --- !u!114 &920654502
 MonoBehaviour:
@@ -12312,7 +12314,7 @@ Transform:
   m_GameObject: {fileID: 1773312456}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.5351028, y: -2.8390117, z: -6.3760233}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
