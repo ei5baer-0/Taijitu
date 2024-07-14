@@ -3,14 +3,15 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public float speed = 2.0f;
-    public GameObject targetPlayer;
-    private LifeManager lifeManager;
     public float stopDistance = 0.5f; // Abstand, den der Gegner zum Spieler halten soll
     public float attackDistance = 0.5f; // Abstand, bei dem der Gegner angreift
     public float attackInterval = 2.0f; // Angriffsintervall in Sekunden
-    public Animator animator;
-
     private float attackTimer;
+
+    public Animator animator;
+    public GameObject targetPlayer;
+    private LifeManager lifeManager;
+
 
     void Start()
     {
