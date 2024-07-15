@@ -104,7 +104,7 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(DoDash());
         }
     }
-    
+
     IEnumerator DoDash()
     {
         isDashing = true;

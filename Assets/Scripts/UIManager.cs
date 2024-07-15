@@ -40,7 +40,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    void MoveObject(GameObject player, GameObject movingObject, ref Vector3 startPos)
+void MoveObject(GameObject player, GameObject movingObject, ref Vector3 startPos)
     {
         Vector3 direction = (player.transform.position.x > startPos.x) ? Vector3.right : Vector3.left;
         movingObject.transform.position += direction * objectMovementUnit;

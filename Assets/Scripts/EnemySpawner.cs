@@ -1,33 +1,34 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab1; //DarkEnemy
-    public GameObject enemyPrefab2; //LightEnemy
-    public GameObject player1; //DarkPlayer
-    public GameObject player2; //LightPlayer
-    public float spawnInterval = 3.0f; //Spawnzeiten in Sekunden
+    public GameObject enemyPrefab1;
+    public GameObject enemyPrefab2;
+    public GameObject player1;
+    public GameObject player2;
+    public float spawnInterval = 3.0f;
     public float minSpawnDistance = 5.0f; // Minimale Entfernung von den Spielern
     public float maxSpawnDistance = 10.0f; // Maximale Entfernung von den Spielern
-    public float maxEnemy = 6.0f; //Maximale Gegner auf dem Spielfeld
-    private float currentEnemy; //Wie viele Gegner gerade auf dem Feld sind
-    public float verticalOffset = 0.0f; // Höhe, auf der die Gegner spawnen sollen
+    public float spawnHeightOffset1 = 1.0f; // Höhenoffset für Gegner Typ 1
+    public float spawnHeightOffset2 = 1.0f; // Höhenoffset für Gegner Typ 2
+    public int maxEnemies = 4; // Maximal erlaubte Anzahl aktiver Gegner
+
+    private List<GameObject> activeEnemies = new List<GameObject>();
     private float timer;
 
     void Start()
     {
         timer = spawnInterval;
-        currentEnemy = 0;
     }
 
     void Update()
     {
         timer -= Time.deltaTime;
-        if (timer <= 0 && currentEnemy <= maxEnemy - 1)
+        if (timer <= 0 && activeEnemies.Count < maxEnemies)
         {
             SpawnEnemy();
             timer = spawnInterval;
-            currentEnemy++;
         }
     }
 
@@ -38,11 +39,36 @@ public class EnemySpawner : MonoBehaviour
         GameObject targetPlayer = (enemyType == 0) ? player1 : player2;
 
         Vector3 playerPosition = targetPlayer.transform.position;
+        float spawnY;
+
+        // Wähle den entsprechenden Höhenoffset basierend auf dem Gegnertyp
+        if (enemyType == 0)
+        {
+            spawnY = playerPosition.y + spawnHeightOffset1;
+        }
+        else
+        {
+            spawnY = playerPosition.y + spawnHeightOffset2;
+        }
+
         Vector3 spawnOffset = new Vector3(Random.Range(-1f, 1f), 0, 0).normalized * Random.Range(minSpawnDistance, maxSpawnDistance);
 
-        Vector3 spawnPosition = playerPosition + spawnOffset;
-        spawnPosition.y = playerPosition.y + verticalOffset; // Setze die Höhe der Spawn-Position mit Offset
+        Vector3 spawnPosition = new Vector3(playerPosition.x + spawnOffset.x, spawnY, playerPosition.z + spawnOffset.z);
         GameObject enemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         enemy.GetComponent<Enemy>().targetPlayer = targetPlayer;
+        enemy.GetComponent<Enemy>().onDeath.AddListener(() => OnEnemyDeath(enemy));
+        activeEnemies.Add(enemy);
+    }
+
+    void OnEnemyDeath(GameObject enemy)
+    {
+        activeEnemies.Remove(enemy);
+        Destroy(enemy);
+
+        // Spawnen eines neuen Gegners, wenn die aktive Anzahl unter dem Maximum liegt
+        if (activeEnemies.Count < maxEnemies)
+        {
+            SpawnEnemy();
+        }
     }
 }

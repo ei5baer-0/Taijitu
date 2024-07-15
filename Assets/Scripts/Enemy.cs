@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Enemy : MonoBehaviour
 {
@@ -6,7 +7,10 @@ public class Enemy : MonoBehaviour
     public float stopDistance = 0.5f; // Abstand, den der Gegner zum Spieler halten soll
     public float attackDistance = 0.5f; // Abstand, bei dem der Gegner angreift
     public float attackInterval = 2.0f; // Angriffsintervall in Sekunden
+    public int health = 3;
     private float attackTimer;
+
+    public UnityEvent onDeath;
 
     public Animator animator;
     public GameObject targetPlayer;
@@ -112,5 +116,20 @@ public class Enemy : MonoBehaviour
         {
             lifeManager.TakeDamage();
         }
+    }
+
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        onDeath.Invoke();
+        Destroy(gameObject);
     }
 }
