@@ -6,6 +6,8 @@ public class LifeManager : MonoBehaviour
     public Image lifeImage;
     public Sprite[] lifeSprites;
 
+    public bool isDead {  get; private set; }
+
     private int currentLifeIndex;
     private PlayerMovement playerMovement;
 
@@ -29,9 +31,13 @@ public class LifeManager : MonoBehaviour
             }
         }
 
-        if (currentLifeIndex < 1)
+        if (currentLifeIndex < 1 && !isDead)
         {
+            isDead = true;
+
             Debug.Log("Game Over for " + gameObject.name);
+
+            playerMovement.PlayDeathAnimation();
 
             Application.Quit();
 /*
