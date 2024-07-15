@@ -16,6 +16,7 @@ public class Enemy : MonoBehaviour
     public GameObject targetPlayer;
     private LifeManager lifeManager;
 
+    private bool isAttacking = false;
 
     void Start()
     {
@@ -40,7 +41,10 @@ public class Enemy : MonoBehaviour
             }
             else if (distance <= attackDistance)
             {
-                PlayIdleAnimation();
+                if (!isAttacking)
+                {
+                    PlayIdleAnimation();
+                }
 
                 attackTimer -= Time.deltaTime;
                 if (attackTimer <= 0)
@@ -110,12 +114,49 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    void PlayAttackAnimation(Vector3 direction)
+    {
+        if (direction.x > 0)
+        {
+            if (animator.HasState(0, Animator.StringToHash("DSlime_Attack_Right")))
+            {
+                animator.Play("DSlime_Attack_Right");
+            }
+
+            if (animator.HasState(0, Animator.StringToHash("LSlime_Attack_Right")))
+            {
+                animator.Play("LSlime_Attack_Right");
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash("DSlime_Attack_Left")))
+            {
+                animator.Play("DSlime_Attack_Left");
+            }
+
+            if (animator.HasState(0, Animator.StringToHash("LSlime_Attack_Left")))
+            {
+                animator.Play("LSlime_Attack_Left");
+            }
+        }
+    }
+
     void Attack()
     {
         if (lifeManager != null)
         {
+            Vector3 direction = (targetPlayer.transform.position - transform.position).normalized;
+            PlayAttackAnimation(direction);
+            isAttacking = true;
+            Invoke("FinishAttack", 0.5f);
             lifeManager.TakeDamage();
         }
+    }
+
+    void FinishAttack()
+    {
+        isAttacking = false;
     }
 
     public void TakeDamage(int damage)

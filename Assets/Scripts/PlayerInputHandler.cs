@@ -19,11 +19,14 @@ public class PlayerMovement : MonoBehaviour
 
     public LifeManager lifeManager;
     private bool isHurt = false;
+    private bool isDead = false;
 
     public Animator animator;
 
     void Update()
     {
+        if (isDead) return;
+
         if (dashCooldownTimer > 0f)
         {
             dashCooldownTimer -= Time.deltaTime;
@@ -86,6 +89,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isDead) return;
+
         if (!isDashing)
         {
             rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
@@ -99,6 +104,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void Dash(InputAction.CallbackContext context)
     {
+        if (isDead) return;
+
         if (context.performed && dashCooldownTimer <= 0f)
         {
             StartCoroutine(DoDash());
@@ -149,6 +156,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void Move(InputAction.CallbackContext context)
     {
+        if (isDead) return;
+
         horizontal = context.ReadValue<Vector2>().x;
     }
 
@@ -159,40 +168,77 @@ public class PlayerMovement : MonoBehaviour
 
     public void PlayHurtAnimation()
     {
-        if (!isHurt && isFacingRight)
+        if (!isHurt)
         {
-            isHurt = true;
-            string animationName = isFacingRight ?
-                (gameObject.name.Contains("Hang") ? "Hang_Hurt_Right" : "Xu_Hurt_Right") :
-                (gameObject.name.Contains("Xu") ? "Hang_Hurt_Right" : "Xu_Hurt_Right");
-
-            if (animator.HasState(0, Animator.StringToHash(animationName)))
-            {
-                animator.Play(animationName, 0);
-            }
-
-            StartCoroutine(ResetHurtState());
-        }
-
-        else if (!isHurt && !isFacingRight)
-        {
-            isHurt = true;
-            string animationName = !isFacingRight ?
-                (gameObject.name.Contains("Hang") ? "Hang_Hurt_Left" : "Xu_Hurt_Left") :
-                (gameObject.name.Contains("Xu") ? "Hang_Hurt_Left" : "Xu_Hurt_Left");
-
-            if (animator.HasState(0, Animator.StringToHash(animationName)))
-            {
-                animator.Play(animationName, 0);
-            }
-
-            StartCoroutine(ResetHurtState());
+            StopCoroutine(nameof(PlayDelayedHurtAnimation));
+            StartCoroutine(PlayDelayedHurtAnimation());
         }
     }
 
-    private IEnumerator ResetHurtState()
+    private IEnumerator PlayDelayedHurtAnimation()
     {
-        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
+        isHurt = true;
+
+        // Warte für eine kurze Zeit (z.B. 0.25 Sekunden)
+        yield return new WaitForSeconds(0.25f);
+
+        if (isFacingRight)
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Hurt_Right")))
+            {
+                animator.Play("Hang_Hurt_Right", 0, 0f);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Hurt_Right")))
+            {
+                animator.Play("Xu_Hurt_Right", 0, 0f);
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Hurt_Left")))
+            {
+                animator.Play("Hang_Hurt_Left", 0, 0f);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Hurt_Left")))
+            {
+                animator.Play("Xu_Hurt_Left", 0, 0f);
+            }
+        }
+
+        // Warte für die Dauer der Hurt-Animation
+        yield return new WaitForSeconds(1f);
+
         isHurt = false;
+    }
+
+    public void PlayDeathAnimation()
+    {
+        isDead = true;
+        StopAllCoroutines();
+
+        if (isFacingRight)
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Death_Right")))
+            {
+                animator.Play("Hang_Death_Right", 0);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Death_Right")))
+            {
+                animator.Play("Xu_Death_Right", 0);
+            }
+        }
+        else if (!isFacingRight)
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Death_Left")))
+            {
+                animator.Play("Hang_Death_Left", 0);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Death_Left")))
+            {
+                animator.Play("Xu_Death_Left", 0);
+            }
+        }
+
+        rb.velocity = Vector2.zero;
     }
 }
