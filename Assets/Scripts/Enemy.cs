@@ -4,39 +4,47 @@ using UnityEngine.Events;
 
 public class Enemy : MonoBehaviour
 {
-    public float speed = 2.0f; // Bewegungsgeschwindigkeit des Enemy
-    public float stopDistance = 0.5f; // Abstand, den der Enemy zum Spieler halten soll
-    public float attackDistance = 0.5f; // Abstand, bei dem der Enemy angreift
+    public float speed = 2.0f; // Bewegungsgeschwindigkeit des Gegners
+    public float stopDistance = 0.5f; // Abstand, den der Gegner zum Spieler halten soll
+    public float attackDistance = 0.5f; // Abstand, bei dem der Gegner angreift
     public float attackInterval = 2.0f; // Angriffsintervall in Sekunden
-    public int health = 3; // Leben eines Enemy
-    private float attackTimer;
+    public int health = 3; // Leben eines Gegners
+    private float attackTimer; // Timer, wann der Gegner wieder angreifen kann
 
-    public UnityEvent onDeath;
+    public UnityEvent onDeath; // Unity-Event, das ausgelöst wird, wenn der Gegner stirbt.
 
     public Animator animator;
-    public GameObject targetPlayer;
+    public GameObject targetPlayer; // Objekt für den Zielspieler
     public LifeManager lifeManager;
+
+    // Private Variablen, um den Zustand des Gegners zu verfolgen.
     private bool isHurt = false;
     private bool isDead = false;
-
     private bool isAttacking = false;
 
     void Start()
     {
+        // Wenn ein Zielspieler festgelegt ist, wird der LifeManager des Zielspielers zugewiesen.
         if (targetPlayer != null)
         {
             lifeManager = targetPlayer.GetComponent<LifeManager>();
         }
-        attackTimer = attackInterval; // setzt Timer auf Angriffsintervall
+        // Setzt den Angriffstimer auf das Angriffsintervall.
+        attackTimer = attackInterval;
     }
 
     void Update()
     {
+        // Wenn der Gegner tot ist, wird die Methode abgebrochen.
         if (isDead) return;
 
+        // Wenn ein Zielspieler vorhanden ist und der Gegner nicht verletzt ist.
         if (targetPlayer != null && !isHurt)
         {
+            // Berechnet die Distanz zum Zielspieler.
             float distance = Vector3.Distance(transform.position, targetPlayer.transform.position);
+
+            // Wenn die Distanz größer als der Stoppabstand ist, bewegt sich der Gegner in Richtung des Zielspielers.
             if (distance > stopDistance)
             {
                 Vector3 direction = (targetPlayer.transform.position - transform.position).normalized;
@@ -44,6 +52,7 @@ public class Enemy : MonoBehaviour
 
                 PlayWalkAnimation(direction);
             }
+            // Wenn die Distanz kleiner oder gleich dem Angriffsabstand ist, bereitet sich der Gegner auf einen Angriff vor.
             else if (distance <= attackDistance)
             {
                 if (!isAttacking)
@@ -52,15 +61,17 @@ public class Enemy : MonoBehaviour
                 }
 
                 attackTimer -= Time.deltaTime;
+
                 if (attackTimer <= 0)
                 {
                     Attack();
-                    attackTimer = attackInterval; // Zurücksetzen des Timer nach Angriff
+                    attackTimer = attackInterval;
                 }
             }
         }
     }
 
+    // Spielt die Idle-Animation abhängig von der Richtung.
     void PlayIdleAnimation()
     {
         Vector3 direction = (targetPlayer.transform.position - transform.position).normalized;
@@ -89,6 +100,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Spielt die Walk-Animation abhängig von der Richtung.
     void PlayWalkAnimation(Vector3 direction)
     {
         if (direction.x > 0)
@@ -115,6 +127,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Spielt die Attack-Animation abhängig von der Richtung.
     void PlayAttackAnimation(Vector3 direction)
     {
         if (direction.x > 0)
@@ -141,6 +154,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Führt den Angriff durch, indem dem LifeManager des Zielspielers Schaden zugefügt wird.
     void Attack()
     {
         if (lifeManager != null)
@@ -153,21 +167,25 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Beendet den Angriff.
     void FinishAttack()
     {
         isAttacking = false;
     }
 
+    // Methode, um dem Gegner Schaden zuzufügen.
     public void TakeDamage(int damage)
     {
         if (isDead) return;
 
         health -= damage;
 
+        // Wenn die Gesundheit auf 0 fällt, stirbt der Gegner.
         if (health <= 0)
         {
             Die();
         }
+        // Ansonsten spielt der Gegner die Hurt-Animation ab.
         else
         {
             Vector3 direction = (targetPlayer.transform.position - transform.position).normalized;
@@ -175,6 +193,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Spielt die Hurt-Animation abhängig von der Richtung.
     void PlayHurtAnimation(Vector3 direction)
     {
         if (direction.x > 0)
@@ -201,6 +220,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Coroutine, um die Hurt-Animation abzuspielen und den Gegner für eine kurze Zeit in einen verletzten Zustand zu versetzen.
     private IEnumerator HurtCoroutine(Vector3 direction)
     {
         isHurt = true;
@@ -209,6 +229,7 @@ public class Enemy : MonoBehaviour
         isHurt = false;
     }
 
+    // Spielt die Death-Animation abhängig von der Richtung.
     void PlayDeathAnimation(Vector3 direction)
     {
         if (direction.x > 0)
@@ -235,6 +256,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Methode, die ausgeführt wird, wenn der Gegner stirbt.
     void Die()
     {
         if (!isDead)
@@ -246,6 +268,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    // Coroutine, die nach einer Verzögerung das Spielobjekt zerstört.
     private IEnumerator DeathCoroutine()
     {
         yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);

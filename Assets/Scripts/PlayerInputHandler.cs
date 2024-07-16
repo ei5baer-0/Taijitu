@@ -5,22 +5,22 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public Rigidbody2D rb;
-    public float dashSpeed = 20f;
-    public float dashDuration = 0.1f;
-    public float dashCooldown = 1f;
+    public Rigidbody2D rb; // Referenz auf den Rigidbody des Spielers
+    public float dashSpeed = 20f; // Geschwindigkeit des Dashes
+    public float dashDuration = 0.1f; // Dauer des Dashes
+    public float dashCooldown = 1f; // Abklingzeit des Dashes
 
-    private float horizontal;
-    private float speed = 8f;
-    public bool isFacingRight = true;
-    public bool isDashing = false;
-    public bool isAttacking = false;
-    private float dashTimer = 0f;
-    private float dashCooldownTimer = 0f;
+    private float horizontal; // Horizontale Eingabe für die Bewegung
+    private float speed = 8f; // Bewegungsgeschwindigkeit des Spielers
+    public bool isFacingRight = true; // Gibt an, ob der Spieler nach rechts schaut oder nicht
+    public bool isDashing = false; // Gibt an, ob der Spieler gerade dashed
+    public bool isAttacking = false; // Gibt an, ob der Spieler gerade angreift
+    private float dashTimer = 0f; // Timer für die Dauer des Dashes
+    private float dashCooldownTimer = 0f; // Timer für die Abklingzeit des Dashes
 
     public LifeManager lifeManager;
-    private bool isHurt = false;
-    private bool isDead = false;
+    private bool isHurt = false; // Gibt an, ob der Spieler verletzt ist
+    private bool isDead = false; // Gibt an, ob der Spieler tot ist
 
     public UltManager ultManager;
 
@@ -28,17 +28,21 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
+        // Wenn der Spieler tot oder am Angreifen ist, wird nichts ausgeführt
         if (isDead || isAttacking) return;
 
+        // Reduziere den Timer für die Dash-Abklingzeit
         if (dashCooldownTimer > 0f)
         {
             dashCooldownTimer -= Time.deltaTime;
         }
 
+        // Aktualisiere die Animation basierend auf der horizontalen Eingabe und der Blickrichtung
         if (!isDashing && !isHurt && !isAttacking)
         {
             if (horizontal != 0)
             {
+                // Spiele die richtige Laufanimation abhängig von der Blickrichtung
                 if (isFacingRight)
                 {
                     if (animator.HasState(0, Animator.StringToHash("Hang_Run_Right")))
@@ -64,6 +68,7 @@ public class PlayerMovement : MonoBehaviour
             }
             else
             {
+                // Spiele die richtige Idle-Animation abhängig von der Blickrichtung
                 if (isFacingRight)
                 {
                     if (animator.HasState(0, Animator.StringToHash("Hang_Idle_Right")))
@@ -92,12 +97,15 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Wenn der Spieler tot oder am Angreifen ist, wird nichts ausgeführt
         if (isDead || isAttacking) return;
 
+        // Bewege den Spieler horizontal basierend auf der horizontalen Eingabe
         if (!isDashing)
         {
             rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
 
+            // Drehe den Spieler je nach horizontaler Eingabe und Blickrichtung um
             if ((isFacingRight && horizontal < 0) || (!isFacingRight && horizontal > 0))
             {
                 Flip();
@@ -107,19 +115,24 @@ public class PlayerMovement : MonoBehaviour
 
     public void Dash(InputAction.CallbackContext context)
     {
+        // Wenn der Spieler tot oder am Angreifen ist, wird nichts ausgeführt
         if (isDead || isAttacking) return;
 
+        // Wenn die Dash-Aktion ausgelöst wird und die Abklingzeit abgelaufen ist, starte das Dash
         if (context.performed && dashCooldownTimer <= 0f)
         {
             StartCoroutine(DoDash());
         }
     }
 
+    // Methode, die das Dash ausführt
     IEnumerator DoDash()
     {
+        // Setze den Timer für die Dash-Dauer
         isDashing = true;
         dashTimer = dashDuration;
 
+        // Bewege den Spieler basierend auf der Blickrichtung und der Dash-Geschwindigkeit
         rb.velocity = new Vector2((isFacingRight ? 1 : -1) * dashSpeed, rb.velocity.y);
 
         if (isFacingRight)
@@ -164,6 +177,7 @@ public class PlayerMovement : MonoBehaviour
         horizontal = context.ReadValue<Vector2>().x;
     }
 
+    // Methode, um die Blickrichtung des Spielers umzukehren
     private void Flip()
     {
         isFacingRight = !isFacingRight;
@@ -177,7 +191,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (currentAttackCoroutine != null)
             {
-                StopCoroutine(currentAttackCoroutine);
+                StopCoroutine(currentAttackCoroutine); // Stoppt die aktuelle Angriffsroutine, falls vorhanden
             }
 
             currentAttackCoroutine = StartCoroutine(DoAttack());
@@ -191,16 +205,19 @@ public class PlayerMovement : MonoBehaviour
     {
         if (currentAttackCoroutine != null)
         {
-            StopCoroutine(currentAttackCoroutine);
+            StopCoroutine(currentAttackCoroutine); // Stoppt die aktuelle Angriffsroutine, falls vorhanden
         }
 
         isAttacking = true;
 
+        // Bestimme die Angriffsanimation basierend auf attackCounter
         string attackAnimation = (attackCounter % 2 == 0) ? "Attack1" : "Attack2";
         attackCounter++;
 
+        // Spiele die entsprechende Angriffsanimation abhängig von der Blickrichtung
         if (isFacingRight)
         {
+            // Überprüfe und spiele die richtige Animation für Hang und Xu ab
             if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Right")))
             {
                 animator.Play($"Hang_{attackAnimation}_Right", 0, 0f);
@@ -222,10 +239,10 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(0.5f); // Wartezeit nach dem Angriff
 
-        isAttacking = false;
-        currentAttackCoroutine = null;
+        isAttacking = false; // Beende den Angriffsmodus
+        currentAttackCoroutine = null; // Setze die aktuelle Angriffsroutine auf null
     }
 
     public void Ult(InputAction.CallbackContext context)
@@ -240,10 +257,11 @@ public class PlayerMovement : MonoBehaviour
 
     IEnumerator DoUlt()
     {
-        if (ultManager.currentUltIndex != 0) yield break;
+        if (ultManager.currentUltIndex != 0) yield break; // Beende die Methode, wenn der Ult nicht verfügbar ist
 
-        isAttacking = true;
+        isAttacking = true; // Der Spieler befindet sich im Angriffsmodus
 
+        // Spiele die Ult-Animation basierend auf der Blickrichtung ab
         if (isFacingRight)
         {
             if (animator.HasState(0, Animator.StringToHash("Hang_Ult_Right")))
@@ -267,26 +285,27 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        yield return new WaitForSeconds(0.5f);
-        isAttacking = false;
+        yield return new WaitForSeconds(0.5f); // Wartezeit nach der Ult
+        isAttacking = false; // Beende den Angriffsmodus
     }
 
     public void PlayHurtAnimation()
     {
         if (!isHurt)
-        {
-            StopCoroutine(nameof(PlayDelayedHurtAnimation));
-            StartCoroutine(PlayDelayedHurtAnimation());
+        { 
+            StopCoroutine(nameof(PlayDelayedHurtAnimation)); // Stoppe die verzögerte Verletzungsanimation
+            StartCoroutine(PlayDelayedHurtAnimation()); // Starte die Verletzungsanimation
         }
     }
 
     private IEnumerator PlayDelayedHurtAnimation()
     {
-        isHurt = true;
+        isHurt = true; // Setze den Zustand auf verletzt
 
-        // Warte für eine kurze Zeit (z.B. 0.25 Sekunden)
+        // Warte für eine kurze Zeit 0.25 Sekunden
         yield return new WaitForSeconds(0.25f);
 
+        // Spiele die Verletzungsanimation basierend auf der Blickrichtung ab
         if (isFacingRight)
         {
             if (animator.HasState(0, Animator.StringToHash("Hang_Hurt_Right")))
@@ -313,14 +332,15 @@ public class PlayerMovement : MonoBehaviour
         // Warte für die Dauer der Hurt-Animation
         yield return new WaitForSeconds(1f);
 
-        isHurt = false;
+        isHurt = false; // Setze den Zustand auf nicht verletzt
     }
 
     public void PlayDeathAnimation()
     {
-        isDead = true;
-        StopAllCoroutines();
+        isDead = true; // Der Spieler ist tot
+        StopAllCoroutines(); // Stoppe alle laufenden Coroutinen
 
+        // Spiele die Todesanimation basierend auf der Blickrichtung ab
         if (isFacingRight)
         {
             if (animator.HasState(0, Animator.StringToHash("Hang_Death_Right")))
@@ -344,6 +364,6 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        rb.velocity = Vector2.zero;
+        rb.velocity = Vector2.zero; // Setze die Geschwindigkeit auf Null, um jegliche Bewegung zu stoppen
     }
 }
