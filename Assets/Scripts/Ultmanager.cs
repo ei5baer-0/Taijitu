@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class UltManager : MonoBehaviour
 {
     public Image ultImage;
-    public Sprite[] ultSprites; // Ein Array, das deine Ulti-Sprites enthält
+    public Sprite[] ultSprites; // Ein Array, das deine Ult-Sprites enthält
     public int currentUltIndex;
 
     void Start()

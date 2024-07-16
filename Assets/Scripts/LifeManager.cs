@@ -38,13 +38,6 @@ public class LifeManager : MonoBehaviour
             Debug.Log("Game Over for " + gameObject.name);
 
             playerMovement.PlayDeathAnimation();
-
-            Application.Quit();
-/*
-            #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-            #endif
-*/
         }
     }
 

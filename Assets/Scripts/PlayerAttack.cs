@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 public class PlayerAttack : MonoBehaviour
 {
     public float attackRange = 1.0f;
@@ -8,6 +7,7 @@ public class PlayerAttack : MonoBehaviour
     public int ultAttackDamage = 3;
     public Transform attackPoint;
     public LayerMask enemyLayers;
+
     private PlayerInput playerInput;
     private UltManager ultManager;
     private PlayerMovement inputHandler;
@@ -18,8 +18,8 @@ public class PlayerAttack : MonoBehaviour
         ultManager = GetComponent<UltManager>();
         inputHandler = GetComponent<PlayerMovement>();
         attackPoint = transform.Find("attackPoint");
-        playerInput.actions["Attack"].performed += ctx => RegularAttack();
-        playerInput.actions["Ult"].performed += ctx => UltAttack();
+        playerInput.actions["Attack"].started += ctx => RegularAttack();
+        playerInput.actions["Ult"].started += ctx => UltAttack();
     }
 
     void Update()
@@ -62,7 +62,6 @@ public class PlayerAttack : MonoBehaviour
     {
         if (attackPoint == null)
             return;
-
         Gizmos.DrawWireSphere(attackPoint.position, attackRange);
     }
 }
