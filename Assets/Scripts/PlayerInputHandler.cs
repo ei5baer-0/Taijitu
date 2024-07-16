@@ -225,7 +225,22 @@ public class PlayerMovement : MonoBehaviour
         isAttacking = false;
         currentAttackCoroutine = null;
     }
+/*
+    public void Ult(InputAction.CallbackContext context)
+    {
+        if (isDead || isDashing) return;
 
+        if (context.performed)
+        {
+            StartCoroutine(nameof(DoUlt));
+        }
+    }
+
+    IEnumerator DoUlt()
+    {
+
+    }
+*/
     public void PlayHurtAnimation()
     {
         if (!isHurt)
