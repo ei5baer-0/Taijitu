@@ -6,7 +6,7 @@ public class LifeManager : MonoBehaviour
     public Image lifeImage;
     public Sprite[] lifeSprites;
 
-    public bool isDead {  get; private set; }
+    public bool isDead { get; private set; }
 
     private int currentLifeIndex;
     private PlayerMovement playerMovement;
