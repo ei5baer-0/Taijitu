@@ -14,6 +14,7 @@ public class PlayerMovement : MonoBehaviour
     private float speed = 8f;
     public bool isFacingRight = true;
     public bool isDashing = false;
+    public bool isAttacking = false;
     private float dashTimer = 0f;
     private float dashCooldownTimer = 0f;
 
@@ -25,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (isDead) return;
+        if (isDead || isAttacking) return;
 
         if (dashCooldownTimer > 0f)
         {
@@ -89,7 +90,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isDead) return;
+        if (isDead || isAttacking) return;
 
         if (!isDashing)
         {
@@ -104,7 +105,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Dash(InputAction.CallbackContext context)
     {
-        if (isDead) return;
+        if (isDead || isAttacking) return;
 
         if (context.performed && dashCooldownTimer <= 0f)
         {
@@ -164,6 +165,65 @@ public class PlayerMovement : MonoBehaviour
     private void Flip()
     {
         isFacingRight = !isFacingRight;
+    }
+
+    public void Attack(InputAction.CallbackContext context)
+    {
+        if (isDead || isDashing) return;
+
+        if (context.performed)
+        {
+            if (currentAttackCoroutine != null)
+            {
+                StopCoroutine(currentAttackCoroutine);
+            }
+
+            currentAttackCoroutine = StartCoroutine(DoAttack());
+        }
+    }
+
+    private Coroutine currentAttackCoroutine;
+    private int attackCounter = 0;
+
+    IEnumerator DoAttack()
+    {
+        if (currentAttackCoroutine != null)
+        {
+            StopCoroutine(currentAttackCoroutine);
+        }
+
+        isAttacking = true;
+
+        string attackAnimation = (attackCounter % 2 == 0) ? "Attack1" : "Attack2";
+        attackCounter++;
+
+        if (isFacingRight)
+        {
+            if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Right")))
+            {
+                animator.Play($"Hang_{attackAnimation}_Right", 0, 0f);
+            }
+            if (animator.HasState(0, Animator.StringToHash($"Xu_{attackAnimation}_Right")))
+            {
+                animator.Play($"Xu_{attackAnimation}_Right", 0, 0f);
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Left")))
+            {
+                animator.Play($"Hang_{attackAnimation}_Left", 0, 0f);
+            }
+            if (animator.HasState(0, Animator.StringToHash($"Xu_{attackAnimation}_Left")))
+            {
+                animator.Play($"Xu_{attackAnimation}_Left", 0, 0f);
+            }
+        }
+
+        yield return new WaitForSeconds(0.5f);
+
+        isAttacking = false;
+        currentAttackCoroutine = null;
     }
 
     public void PlayHurtAnimation()
