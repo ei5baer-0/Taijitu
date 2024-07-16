@@ -183,6 +183,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
     private Coroutine currentAttackCoroutine;
+    private int attackCounter = 0;
 
     IEnumerator DoAttack()
     {
@@ -193,26 +194,29 @@ public class PlayerMovement : MonoBehaviour
 
         isAttacking = true;
 
+        string attackAnimation = (attackCounter % 2 == 0) ? "Attack1" : "Attack2";
+        attackCounter++;
+
         if (isFacingRight)
         {
-            if (animator.HasState(0, Animator.StringToHash("Hang_Attack1_Right")))
+            if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Right")))
             {
-                animator.Play("Hang_Attack1_Right", 0, 0f);
+                animator.Play($"Hang_{attackAnimation}_Right", 0, 0f);
             }
-            if (animator.HasState(0, Animator.StringToHash("Xu_Attack1_Right")))
+            if (animator.HasState(0, Animator.StringToHash($"Xu_{attackAnimation}_Right")))
             {
-                animator.Play("Xu_Attack1_Right", 0, 0f);
+                animator.Play($"Xu_{attackAnimation}_Right", 0, 0f);
             }
         }
         else
         {
-            if (animator.HasState(0, Animator.StringToHash("Hang_Attack1_Left")))
+            if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Left")))
             {
-                animator.Play("Hang_Attack1_Left", 0, 0f);
+                animator.Play($"Hang_{attackAnimation}_Left", 0, 0f);
             }
-            if (animator.HasState(0, Animator.StringToHash("Xu_Attack1_Left")))
+            if (animator.HasState(0, Animator.StringToHash($"Xu_{attackAnimation}_Left")))
             {
-                animator.Play("Xu_Attack1_Left", 0, 0f);
+                animator.Play($"Xu_{attackAnimation}_Left", 0, 0f);
             }
         }
 
