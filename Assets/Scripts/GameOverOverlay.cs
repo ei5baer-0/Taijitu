@@ -18,6 +18,7 @@ public class GameOverMenu : MonoBehaviour
     public Sprite restartButtonHover;
 
     public bool gameover = false;
+    private int timer = 2;
 
     void Start()
     {
@@ -29,19 +30,6 @@ public class GameOverMenu : MonoBehaviour
         AddEventTrigger(restartButton, restartButtonNormal, restartButtonHover);
     }
 
-    void Update()
-    {
-        if (gameover == true)
-        {
-            StartCoroutine(Timer());
-            gameOverUI.SetActive(true);
-            gameUI.SetActive(false);
-            pauseMenuUI.SetActive(false);
-            Time.timeScale = 0f;
-            gameover = false;
-        }
-    }
-
     public void QuitGame()
     {
         Application.Quit();
@@ -51,6 +39,11 @@ public class GameOverMenu : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void GameOver()
+    {
+            StartCoroutine(SpielBeendenTimer());
     }
 
     private void AddEventTrigger(Button button, Sprite normalSprite, Sprite hoverSprite)
@@ -78,9 +71,12 @@ public class GameOverMenu : MonoBehaviour
         button.GetComponent<Image>().sprite = normalSprite;
     }
 
-    private IEnumerator Timer()
+    IEnumerator SpielBeendenTimer()
     {
-        yield return new WaitForSeconds(2f);
-
+        yield return new WaitForSeconds(timer);
+        gameOverUI.SetActive(true);
+        gameUI.SetActive(false);
+        pauseMenuUI.SetActive(false);
+        Time.timeScale = 0f;
     }
 }

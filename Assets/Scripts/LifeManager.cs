@@ -40,7 +40,7 @@ public class LifeManager : MonoBehaviour
 
             playerMovement.PlayDeathAnimation();
 
-            gameOverMenu.gameover = true;
+            gameOverMenu.GameOver();
 
         }
     }
