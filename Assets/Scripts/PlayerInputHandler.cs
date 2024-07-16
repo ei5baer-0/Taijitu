@@ -22,6 +22,8 @@ public class PlayerMovement : MonoBehaviour
     private bool isHurt = false;
     private bool isDead = false;
 
+    public UltManager ultManager;
+
     public Animator animator;
 
     void Update()
@@ -33,7 +35,7 @@ public class PlayerMovement : MonoBehaviour
             dashCooldownTimer -= Time.deltaTime;
         }
 
-        if (!isDashing && !isHurt)
+        if (!isDashing && !isHurt && !isAttacking)
         {
             if (horizontal != 0)
             {
@@ -157,7 +159,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Move(InputAction.CallbackContext context)
     {
-        if (isDead) return;
+        if (isDead || isAttacking) return;
 
         horizontal = context.ReadValue<Vector2>().x;
     }
@@ -171,7 +173,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (isDead || isDashing) return;
 
-        if (context.performed)
+        if (context.started)
         {
             if (currentAttackCoroutine != null)
             {
@@ -225,22 +227,50 @@ public class PlayerMovement : MonoBehaviour
         isAttacking = false;
         currentAttackCoroutine = null;
     }
-/*
+
     public void Ult(InputAction.CallbackContext context)
     {
         if (isDead || isDashing) return;
 
-        if (context.performed)
+        if (context.started)
         {
-            StartCoroutine(nameof(DoUlt));
+            StartCoroutine(DoUlt());
         }
     }
 
     IEnumerator DoUlt()
     {
+        if (ultManager.currentUltIndex != 0) yield break;
 
+        isAttacking = true;
+
+        if (isFacingRight)
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Ult_Right")))
+            {
+                animator.Play("Hang_Ult_Right", 0);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Ult_Right")))
+            {
+                animator.Play("Xu_Ult_Right", 0);
+            }
+        }
+        else
+        {
+            if (animator.HasState(0, Animator.StringToHash("Hang_Ult_Left")))
+            {
+                animator.Play("Hang_Ult_Left", 0);
+            }
+            if (animator.HasState(0, Animator.StringToHash("Xu_Ult_Left")))
+            {
+                animator.Play("Xu_Ult_Left", 0);
+            }
+        }
+
+        yield return new WaitForSeconds(0.5f);
+        isAttacking = false;
     }
-*/
+
     public void PlayHurtAnimation()
     {
         if (!isHurt)

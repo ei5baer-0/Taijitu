@@ -1291,6 +1291,7 @@ MonoBehaviour:
   isDashing: 0
   isAttacking: 0
   lifeManager: {fileID: 267647785}
+  ultManager: {fileID: 267647788}
   animator: {fileID: 267647784}
 --- !u!114 &267647781
 MonoBehaviour:
@@ -1367,13 +1368,13 @@ MonoBehaviour:
     m_ActionName: Player/Attack[/Keyboard/r]
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 267647776}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 267647780}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: Ult
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7364,6 +7365,7 @@ MonoBehaviour:
   isDashing: 0
   isAttacking: 0
   lifeManager: {fileID: 920654506}
+  ultManager: {fileID: 920654507}
   animator: {fileID: 920654505}
 --- !u!114 &920654502
 MonoBehaviour:
@@ -7440,13 +7442,13 @@ MonoBehaviour:
     m_ActionName: Player/Attack[/Keyboard/r]
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 920654497}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
+      - m_Target: {fileID: 920654501}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: Ult
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
