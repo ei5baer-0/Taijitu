@@ -10,6 +10,7 @@ public class LifeManager : MonoBehaviour
 
     private int currentLifeIndex;
     private PlayerMovement playerMovement;
+    public GameOverMenu gameOverMenu;
 
     void Start()
     {
@@ -39,12 +40,8 @@ public class LifeManager : MonoBehaviour
 
             playerMovement.PlayDeathAnimation();
 
-            Application.Quit();
-/*
-            #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-            #endif
-*/
+            gameOverMenu.gameover = true;
+
         }
     }
 

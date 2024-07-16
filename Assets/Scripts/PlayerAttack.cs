@@ -42,19 +42,24 @@ public class PlayerAttack : MonoBehaviour
 
     void UltAttack()
     {
-        Attack(ultAttackDamage);
-        ultManager.currentUltIndex = ultManager.ultSprites.Length - 1;
-        ultManager.UpdateUltImage();
+        if (ultManager.currentUltIndex == 0)
+        {
+            Attack(ultAttackDamage);
+            ultManager.currentUltIndex = ultManager.ultSprites.Length - 1;
+            ultManager.UpdateUltImage();
+        }
     }
 
     void Attack(int damage)
     {
+
         // Erkenne Treffer innerhalb des Angriffsbereichs
         Collider2D[] hitEnemies = Physics2D.OverlapCircleAll(attackPoint.position, attackRange, enemyLayers);
         foreach (Collider2D enemy in hitEnemies)
         {
             enemy.GetComponent<Enemy>().TakeDamage(damage);
             ultManager.IncreaseUlt();
+
         }
     }
 
