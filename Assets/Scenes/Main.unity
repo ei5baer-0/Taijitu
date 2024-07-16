@@ -1366,7 +1366,19 @@ MonoBehaviour:
     m_ActionId: 852e2682-f28f-4211-a8c3-c4184a45e502
     m_ActionName: Player/Attack[/Keyboard/r]
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 267647776}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: b4e74a8d-1dde-4702-933d-633cd7155cb6
     m_ActionName: Player/Ult[/Keyboard/g]
   m_NeverAutoSwitchControlSchemes: 0
@@ -7426,7 +7438,19 @@ MonoBehaviour:
     m_ActionId: 852e2682-f28f-4211-a8c3-c4184a45e502
     m_ActionName: Player/Attack[/Keyboard/r]
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 920654497}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: b4e74a8d-1dde-4702-933d-633cd7155cb6
     m_ActionName: Player/Ult[/Keyboard/g]
   m_NeverAutoSwitchControlSchemes: 0
