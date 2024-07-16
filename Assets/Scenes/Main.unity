@@ -1190,8 +1190,8 @@ GameObject:
   - component: {fileID: 267647778}
   - component: {fileID: 267647784}
   - component: {fileID: 267647785}
-  - component: {fileID: 267647786}
   - component: {fileID: 267647787}
+  - component: {fileID: 267647788}
   m_Layer: 8
   m_Name: Player2 (Xu)
   m_TagString: Player
@@ -1289,6 +1289,7 @@ MonoBehaviour:
   dashCooldown: 1
   isFacingRight: 1
   isDashing: 0
+  isAttacking: 0
   lifeManager: {fileID: 267647785}
   animator: {fileID: 267647784}
 --- !u!114 &267647781
@@ -1485,30 +1486,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: fc2ca3dde7b12034b988f459dcfcb2a0, type: 3}
   - {fileID: 21300000, guid: 5acfc5db9ae08a641b63cfaa9bd3632e, type: 3}
   gameOverMenu: {fileID: 205561922}
---- !u!114 &267647786
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 267647776}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 362114bfafc973b45ab1479cef551c93, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ultImage: {fileID: 1886178021}
-  ultSprites:
-  - {fileID: 21300000, guid: 34557633f2c324b4db75c10d03dbd926, type: 3}
-  - {fileID: 21300000, guid: 889ae21a3569df54aba307cd8dd826fb, type: 3}
-  - {fileID: 21300000, guid: 2601c639331dc5a4bb141bf986622cdd, type: 3}
-  - {fileID: 21300000, guid: aba67fc1933db7e488c7b0d1503416f8, type: 3}
-  - {fileID: 21300000, guid: 3fc201d8058c60243bba58f51d1d1b1f, type: 3}
-  - {fileID: 21300000, guid: 6f386bf9095675f43aaeabdb50e2caff, type: 3}
-  - {fileID: 21300000, guid: 413793b225b1af444bf646ef7d492d66, type: 3}
-  - {fileID: 21300000, guid: 323f8b5435affbf4d9ce7d0aa92dce23, type: 3}
-  - {fileID: 21300000, guid: e19592b08345d204f9bcf331db3aaf5b, type: 3}
-  currentUltIndex: 0
 --- !u!114 &267647787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1528,6 +1505,30 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 128
+--- !u!114 &267647788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267647776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362114bfafc973b45ab1479cef551c93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ultImage: {fileID: 1886178021}
+  ultSprites:
+  - {fileID: 21300000, guid: e19592b08345d204f9bcf331db3aaf5b, type: 3}
+  - {fileID: 21300000, guid: 323f8b5435affbf4d9ce7d0aa92dce23, type: 3}
+  - {fileID: 21300000, guid: 413793b225b1af444bf646ef7d492d66, type: 3}
+  - {fileID: 21300000, guid: 6f386bf9095675f43aaeabdb50e2caff, type: 3}
+  - {fileID: 21300000, guid: 3fc201d8058c60243bba58f51d1d1b1f, type: 3}
+  - {fileID: 21300000, guid: aba67fc1933db7e488c7b0d1503416f8, type: 3}
+  - {fileID: 21300000, guid: 2601c639331dc5a4bb141bf986622cdd, type: 3}
+  - {fileID: 21300000, guid: 889ae21a3569df54aba307cd8dd826fb, type: 3}
+  - {fileID: 21300000, guid: 34557633f2c324b4db75c10d03dbd926, type: 3}
+  currentUltIndex: 0
 --- !u!1001 &281085688
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7348,6 +7349,7 @@ MonoBehaviour:
   dashCooldown: 1
   isFacingRight: 1
   isDashing: 0
+  isAttacking: 0
   lifeManager: {fileID: 920654506}
   animator: {fileID: 920654505}
 --- !u!114 &920654502
@@ -7558,15 +7560,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ultImage: {fileID: 675822147}
   ultSprites:
-  - {fileID: 21300000, guid: 6dac080b166206c47a9a75715f69e953, type: 3}
-  - {fileID: 21300000, guid: 2bdcb6316569ea04c95285a661e78374, type: 3}
-  - {fileID: 21300000, guid: 22411d589184b304785531fe838042ac, type: 3}
-  - {fileID: 21300000, guid: 3134941b95d4e5c458391a7c508bbc3a, type: 3}
-  - {fileID: 21300000, guid: a32076b3149ac83429f4b743750ef48c, type: 3}
-  - {fileID: 21300000, guid: aabac10ff6025cf47909a0650e766d0c, type: 3}
-  - {fileID: 21300000, guid: f14e81112e9ba0442a8d4172bd63c76a, type: 3}
-  - {fileID: 21300000, guid: 37cf3e1015c1bbf45840bde28027ea0c, type: 3}
   - {fileID: 21300000, guid: 97d5ac7cffa278048bd852a71ef976a0, type: 3}
+  - {fileID: 21300000, guid: 37cf3e1015c1bbf45840bde28027ea0c, type: 3}
+  - {fileID: 21300000, guid: f14e81112e9ba0442a8d4172bd63c76a, type: 3}
+  - {fileID: 21300000, guid: aabac10ff6025cf47909a0650e766d0c, type: 3}
+  - {fileID: 21300000, guid: a32076b3149ac83429f4b743750ef48c, type: 3}
+  - {fileID: 21300000, guid: 3134941b95d4e5c458391a7c508bbc3a, type: 3}
+  - {fileID: 21300000, guid: 22411d589184b304785531fe838042ac, type: 3}
+  - {fileID: 21300000, guid: 2bdcb6316569ea04c95285a661e78374, type: 3}
+  - {fileID: 21300000, guid: 6dac080b166206c47a9a75715f69e953, type: 3}
   currentUltIndex: 0
 --- !u!114 &920654508
 MonoBehaviour:
