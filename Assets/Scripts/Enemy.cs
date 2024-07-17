@@ -21,6 +21,7 @@ public class Enemy : MonoBehaviour
     private bool isHurt = false;
     private bool isDead = false;
     private bool isAttacking = false;
+    private int timer = 2;
 
     void Start()
     {
@@ -225,7 +226,7 @@ public class Enemy : MonoBehaviour
     {
         isHurt = true;
         PlayHurtAnimation(direction);
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         isHurt = false;
     }
 
@@ -271,7 +272,7 @@ public class Enemy : MonoBehaviour
     // Coroutine, die nach einer Verzögerung das Spielobjekt zerstört.
     private IEnumerator DeathCoroutine()
     {
-        yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
+        yield return new WaitForSeconds(timer);
 
         onDeath.Invoke();
         Destroy(gameObject);
