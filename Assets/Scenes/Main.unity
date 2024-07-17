@@ -5801,7 +5801,7 @@ Transform:
   m_GameObject: {fileID: 308578303}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11, y: -19, z: 0}
+  m_LocalPosition: {x: 5, y: -20, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -11553,7 +11553,7 @@ Transform:
   m_GameObject: {fileID: 476802227}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8, y: -19, z: 0}
+  m_LocalPosition: {x: 8, y: -20, z: 0}
   m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14285,8 +14285,8 @@ MonoBehaviour:
   spawnInterval: 2
   minSpawnDistance: 7
   maxSpawnDistance: 15
-  spawnHeightOffset1: -0.3
-  spawnHeightOffset2: -0.4
+  spawnHeight1: 3.15
+  spawnHeight2: -10.85
   maxEnemies: 8
 --- !u!4 &564956411
 Transform:
