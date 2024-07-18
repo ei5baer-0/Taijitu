@@ -30,4 +30,3 @@ public class UltManager : MonoBehaviour
         ultImage.sprite = ultSprites[currentUltIndex];
     }
 }
-

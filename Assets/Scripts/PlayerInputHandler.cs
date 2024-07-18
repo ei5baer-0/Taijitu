@@ -23,13 +23,8 @@ public class PlayerMovement : MonoBehaviour
     private bool isDead = false; // Gibt an, ob der Spieler tot ist
 
     public UltManager ultManager;
-    public SpriteRenderer hangSpriteRenderer;
-    public SpriteRenderer xuSpriteRenderer;
-    private bool isHangActive = true;
-    public Animator animator;
 
-    private Coroutine currentAttackCoroutine;
-    private int attackCounter = 0;
+    public Animator animator;
 
     void Update()
     {
@@ -203,6 +198,9 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private Coroutine currentAttackCoroutine;
+    private int attackCounter = 0;
+
     IEnumerator DoAttack()
     {
         if (currentAttackCoroutine != null)
@@ -212,11 +210,6 @@ public class PlayerMovement : MonoBehaviour
 
         isAttacking = true;
 
-        if (isHangActive && hangSpriteRenderer != null)
-        {
-            hangSpriteRenderer.enabled = false;
-        }
-
         // Bestimme die Angriffsanimation basierend auf attackCounter
         string attackAnimation = (attackCounter % 2 == 0) ? "Attack1" : "Attack2";
         attackCounter++;
@@ -224,7 +217,11 @@ public class PlayerMovement : MonoBehaviour
         // Spiele die entsprechende Angriffsanimation abhängig von der Blickrichtung
         if (isFacingRight)
         {
-            // Überprüfe und spiele die richtige Animation für Xu ab
+            // Überprüfe und spiele die richtige Animation für Hang und Xu ab
+            if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Right")))
+            {
+                animator.Play($"Hang_{attackAnimation}_Right", 0, 0f);
+            }
             if (animator.HasState(0, Animator.StringToHash($"Xu_{attackAnimation}_Right")))
             {
                 animator.Play($"Xu_{attackAnimation}_Right", 0, 0f);
@@ -232,6 +229,10 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
+            if (animator.HasState(0, Animator.StringToHash($"Hang_{attackAnimation}_Left")))
+            {
+                animator.Play($"Hang_{attackAnimation}_Left", 0, 0f);
+            }
             if (animator.HasState(0, Animator.StringToHash($"Xu_{attackAnimation}_Left")))
             {
                 animator.Play($"Xu_{attackAnimation}_Left", 0, 0f);
@@ -239,11 +240,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         yield return new WaitForSeconds(0.5f); // Wartezeit nach dem Angriff
-
-        if (isHangActive && hangSpriteRenderer != null)
-        {
-            hangSpriteRenderer.enabled = true;
-        }
 
         isAttacking = false; // Beende den Angriffsmodus
         currentAttackCoroutine = null; // Setze die aktuelle Angriffsroutine auf null
@@ -290,7 +286,6 @@ public class PlayerMovement : MonoBehaviour
         }
 
         yield return new WaitForSeconds(0.5f); // Wartezeit nach der Ult
-
         isAttacking = false; // Beende den Angriffsmodus
     }
 

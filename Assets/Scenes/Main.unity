@@ -3798,8 +3798,6 @@ MonoBehaviour:
   isAttacking: 0
   lifeManager: {fileID: 267647785}
   ultManager: {fileID: 267647788}
-  hangSpriteRenderer: {fileID: 920654503}
-  xuSpriteRenderer: {fileID: 267647782}
   animator: {fileID: 267647784}
 --- !u!114 &267647781
 MonoBehaviour:
@@ -4035,7 +4033,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 267647776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 442f15e700c4b83459f7e27fa986ac4d, type: 3}
+  m_Script: {fileID: 11500000, guid: 362114bfafc973b45ab1479cef551c93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ultImage: {fileID: 1886178021}
@@ -12100,189 +12098,6 @@ Transform:
   - {fileID: 1929649061}
   m_Father: {fileID: 1743982259}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &494660529
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 494660532}
-  - component: {fileID: 494660530}
-  - component: {fileID: 494660534}
-  - component: {fileID: 494660533}
-  - component: {fileID: 494660531}
-  m_Layer: 0
-  m_Name: Attack Animation Controller
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!212 &494660530
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 494660529}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: -487708415, guid: 5b2f96c47de629a48b6d41db7bc6ebf8, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 4.28, y: 4.56}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
---- !u!95 &494660531
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 494660529}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d85fcef3308116f40a469f1d9c870359, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
---- !u!4 &494660532
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 494660529}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15, y: -9.950001, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &494660533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 494660529}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad3a9e2e9fe007140bcce1477fb0287a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 920654504}
-  animator: {fileID: 494660531}
-  spriteRenderer: {fileID: 494660530}
-  isFacingRight: 1
-  isAttacking: 0
---- !u!114 &494660534
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 494660529}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 2568a7aba19053048b64481670ba6ffd, type: 3}
-  m_NotificationBehavior: 2
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents:
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: e141ed8d-f4bb-45d3-97c0-bc18d676a85d
-    m_ActionName: Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: a2a89d8c-b70b-4514-8db4-695928f37e16
-    m_ActionName: Player/Dash[/Keyboard/e]
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 494660533}
-        m_TargetAssemblyTypeName: AttackAnimationFix, Assembly-CSharp
-        m_MethodName: Attack
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 852e2682-f28f-4211-a8c3-c4184a45e502
-    m_ActionName: Player/Attack[/Keyboard/r]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: b4e74a8d-1dde-4702-933d-633cd7155cb6
-    m_ActionName: Player/Ult[/Keyboard/g]
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1001 &496256644
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22744,8 +22559,8 @@ GameObject:
   - component: {fileID: 920654499}
   - component: {fileID: 920654505}
   - component: {fileID: 920654506}
+  - component: {fileID: 920654507}
   - component: {fileID: 920654508}
-  - component: {fileID: 920654509}
   m_Layer: 8
   m_Name: Player1 (Hang)
   m_TagString: Player
@@ -22845,9 +22660,7 @@ MonoBehaviour:
   isDashing: 0
   isAttacking: 0
   lifeManager: {fileID: 920654506}
-  ultManager: {fileID: 920654509}
-  hangSpriteRenderer: {fileID: 920654503}
-  xuSpriteRenderer: {fileID: 267647782}
+  ultManager: {fileID: 920654507}
   animator: {fileID: 920654505}
 --- !u!114 &920654502
 MonoBehaviour:
@@ -22984,7 +22797,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1994584515, guid: e4509aa0094ffc14da8cf559a9923cfa, type: 3}
+  m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -22992,7 +22805,7 @@ SpriteRenderer:
   m_Size: {x: 4.28, y: 4.56}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &920654504
@@ -23055,6 +22868,30 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2c6e1a247a5761347a46a74d300750ce, type: 3}
   - {fileID: 21300000, guid: 5ebbbf636ccd4614db3c76e0986def95, type: 3}
   gameOverMenu: {fileID: 205561922}
+--- !u!114 &920654507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920654497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362114bfafc973b45ab1479cef551c93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ultImage: {fileID: 675822147}
+  ultSprites:
+  - {fileID: 21300000, guid: 6dac080b166206c47a9a75715f69e953, type: 3}
+  - {fileID: 21300000, guid: 2bdcb6316569ea04c95285a661e78374, type: 3}
+  - {fileID: 21300000, guid: 22411d589184b304785531fe838042ac, type: 3}
+  - {fileID: 21300000, guid: 3134941b95d4e5c458391a7c508bbc3a, type: 3}
+  - {fileID: 21300000, guid: a32076b3149ac83429f4b743750ef48c, type: 3}
+  - {fileID: 21300000, guid: aabac10ff6025cf47909a0650e766d0c, type: 3}
+  - {fileID: 21300000, guid: f14e81112e9ba0442a8d4172bd63c76a, type: 3}
+  - {fileID: 21300000, guid: 37cf3e1015c1bbf45840bde28027ea0c, type: 3}
+  - {fileID: 21300000, guid: 97d5ac7cffa278048bd852a71ef976a0, type: 3}
+  currentUltIndex: 0
 --- !u!114 &920654508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23074,30 +22911,6 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 128
---- !u!114 &920654509
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920654497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 442f15e700c4b83459f7e27fa986ac4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ultImage: {fileID: 675822147}
-  ultSprites:
-  - {fileID: 21300000, guid: 6dac080b166206c47a9a75715f69e953, type: 3}
-  - {fileID: 21300000, guid: 2bdcb6316569ea04c95285a661e78374, type: 3}
-  - {fileID: 21300000, guid: 22411d589184b304785531fe838042ac, type: 3}
-  - {fileID: 21300000, guid: 3134941b95d4e5c458391a7c508bbc3a, type: 3}
-  - {fileID: 21300000, guid: a32076b3149ac83429f4b743750ef48c, type: 3}
-  - {fileID: 21300000, guid: aabac10ff6025cf47909a0650e766d0c, type: 3}
-  - {fileID: 21300000, guid: f14e81112e9ba0442a8d4172bd63c76a, type: 3}
-  - {fileID: 21300000, guid: 37cf3e1015c1bbf45840bde28027ea0c, type: 3}
-  - {fileID: 21300000, guid: 97d5ac7cffa278048bd852a71ef976a0, type: 3}
-  currentUltIndex: 0
 --- !u!1001 &921021761
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56812,4 +56625,3 @@ SceneRoots:
   - {fileID: 2034588902}
   - {fileID: 1396703463}
   - {fileID: 584030246}
-  - {fileID: 494660532}

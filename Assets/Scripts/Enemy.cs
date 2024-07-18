@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     public float attackInterval = 2.0f; // Angriffsintervall in Sekunden
     public int health = 3; // Leben eines Gegners
     private float attackTimer; // Timer, wann der Gegner wieder angreifen kann
+    private float timer = 2;
 
     public UnityEvent onDeath; // Unity-Event, das ausgelöst wird, wenn der Gegner stirbt.
 
@@ -21,7 +22,6 @@ public class Enemy : MonoBehaviour
     private bool isHurt = false;
     private bool isDead = false;
     private bool isAttacking = false;
-    private int timer = 2;
 
     void Start()
     {
@@ -226,7 +226,7 @@ public class Enemy : MonoBehaviour
     {
         isHurt = true;
         PlayHurtAnimation(direction);
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.5f);
         isHurt = false;
     }
 
